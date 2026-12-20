@@ -24,7 +24,7 @@ function App() {
   const User = JSON.parse(localStorage.getItem("User"));
 
   if (User){
-    jwt.verify(User.accessToken, 'ecommerce-secret-key', function(err, decoded) {
+    jwt.verify(User.accessToken, process.env.REACT_APP_JWT_SECRET, function(err, decoded) {
       if (err) {
         localStorage.removeItem("User")
         window.location = "/SignIn"
